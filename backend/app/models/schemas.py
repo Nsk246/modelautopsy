@@ -2,20 +2,27 @@ from pydantic import BaseModel
 from typing import Optional
 
 
+class Histogram(BaseModel):
+    bins: list[float]
+    values: list[float]
+
+
 class FeatureDriftResult(BaseModel):
     feature: str
-    feature_type: str              # "numeric" | "categorical"
+    feature_type: str
     psi: Optional[float]
     ks_statistic: Optional[float]
     ks_pvalue: Optional[float]
     js_divergence: Optional[float]
     wasserstein: Optional[float]
-    drift_score: float             # 0-1 composite
-    severity: str                  # "stable" | "warning" | "critical"
+    drift_score: float
+    severity: str
     train_mean: Optional[float]
     prod_mean: Optional[float]
     train_top_values: Optional[dict]
     prod_top_values: Optional[dict]
+    train_histogram: Optional[Histogram]
+    prod_histogram: Optional[Histogram]
 
 
 class SegmentResult(BaseModel):
@@ -29,18 +36,18 @@ class SegmentResult(BaseModel):
 
 
 class DiagnosisReport(BaseModel):
-    drift_type: str                # "data_drift" | "concept_drift" | "pipeline_bug" | "label_shift" | "mixed"
-    overall_severity: str          # "stable" | "warning" | "critical"
+    drift_type: str
+    overall_severity: str
     overall_drift_score: float
     features_analyzed: int
     features_drifted: int
     top_drifted_features: list[FeatureDriftResult]
     worst_segment: Optional[SegmentResult]
     all_feature_results: list[FeatureDriftResult]
-    narrative: str                 # Claude-generated plain English diagnosis
-    root_cause: str                # Claude-generated 1-sentence root cause
-    recommendations: list[str]     # Claude-generated ranked action list
-    confidence: str                # "high" | "medium" | "low"
+    narrative: str
+    root_cause: str
+    recommendations: list[str]
+    confidence: str
 
 
 class DemoScenario(BaseModel):

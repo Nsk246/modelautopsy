@@ -1,8 +1,21 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
 
 body {
-  @apply bg-gray-50 text-gray-900;
   font-family: 'Inter', system-ui, sans-serif;
+  background-color: #030712;
+  color: #f9fafb;
 }
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.severity-stable   { background-color: rgba(6,78,59,0.4);  color: #6ee7b7; border: 1px solid rgba(6,78,59,0.5); }
+.severity-warning  { background-color: rgba(78,52,6,0.4);  color: #fcd34d; border: 1px solid rgba(78,52,6,0.5); }
+.severity-critical { background-color: rgba(69,10,10,0.4); color: #fca5a5; border: 1px solid rgba(69,10,10,0.5); }
+
+.drift-data_drift    { color: #60a5fa; }
+.drift-concept_drift { color: #f87171; }
+.drift-pipeline_bug  { color: #fbbf24; }
+.drift-label_shift   { color: #c084fc; }
+.drift-mixed         { color: #fb923c; }
+.drift-stable        { color: #34d399; }

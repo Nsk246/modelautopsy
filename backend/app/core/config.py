@@ -1,5 +1,8 @@
 from pydantic_settings import BaseSettings
 from functools import lru_cache
+from pathlib import Path
+
+ENV_FILE = Path(__file__).parent.parent.parent / ".env"
 
 
 class Settings(BaseSettings):
@@ -8,7 +11,7 @@ class Settings(BaseSettings):
     max_file_size_mb: int = 50
 
     class Config:
-        env_file = "backend/.env"
+        env_file = str(ENV_FILE)
         case_sensitive = False
 
 
